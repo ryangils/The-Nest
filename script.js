@@ -1,18 +1,26 @@
 // ===== MOBILE NAV =====
 const navToggle = document.getElementById('navToggle');
 const navLinks  = document.getElementById('navLinks');
+const navBar    = document.querySelector('.nav');
+
+function setMenu(open) {
+  if (!navLinks || !navToggle) return;
+  if (open && navBar) {
+    // Start the full-screen menu right under the menu bar
+    const bottom = navBar.getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--nav-bottom', bottom + 'px');
+  }
+  navLinks.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('menu-open', open);
+}
 
 if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    const open = navLinks.classList.contains('open');
-    navToggle.setAttribute('aria-expanded', String(open));
-  });
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
 
-  // Close nav when a link is clicked
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
-  });
+  // Close the menu when a link is tapped or Escape is pressed
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 }
 
 // ===== SCROLL TO TOP =====
@@ -71,7 +79,7 @@ if (form) {
       .then(response => {
         if (response.ok) {
           if (toast) {
-            toast.textContent = '✅ Message sent! We\'ll be in touch soon.';
+            toast.textContent = 'Message sent! We\'ll be in touch soon.';
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 4000);
           }
@@ -85,7 +93,7 @@ if (form) {
       })
       .catch(_error => {
         if (toast) {
-          toast.textContent = '❌ Failed to send. Please try again or email us directly.';
+          toast.textContent = 'Sorry, that didn\'t go through. Please try again or email us directly.';
           toast.classList.add('show');
           setTimeout(() => {
             toast.classList.remove('show');

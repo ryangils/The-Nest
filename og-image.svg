@@ -8,21 +8,14 @@
   <!-- Subtle cream panel -->
   <rect x="80" y="80" width="1040" height="470" rx="16" fill="#1e2540" opacity="0.6"/>
 
-  <!-- House / Nest icon (scaled up, centered) -->
-  <g transform="translate(440, 150) scale(4.5)" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- Roof -->
-    <polyline points="3 10 12 3 21 10"/>
-    <!-- Walls -->
-    <rect x="5" y="10" width="14" height="11" rx="1"/>
-    <!-- Door -->
-    <rect x="9" y="15" width="6" height="6"/>
-  </g>
+  <!-- House, bird and nest mark -->
+  <g transform="translate(528, 108) scale(3)" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 20 24 5l19 15"/><path d="M9.2 16.8v14.5M38.8 16.8v14.5"/><g transform="translate(6.85 12.4) scale(.7)" stroke-width="3.14"><path d="M29 27c4.5-1.2 6.8-5 6.6-9.6l3.9-1.9-4.2-1.5c-2.4-3.4-8-2.7-9.2 1.9C19.6 15.6 16 19.3 15.4 23L9.5 21.2 14 27"/></g><g transform="translate(4.2 9) scale(.825)" stroke-width="2.67"><path d="M6 27h36c-1.6 8.4-8.6 13-18 13S7.6 35.4 6 27z"/><path d="M10.5 32h27M14.5 36.5h19"/></g></g>
 
-  <!-- "the nest" wordmark -->
-  <text x="600" y="335" font-family="Georgia, serif" font-size="88" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="4">the nest</text>
+  <!-- "The Nest" wordmark -->
+  <text x="600" y="335" font-family="Georgia, serif" font-size="88" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2">The Nest</text>
 
   <!-- "refugee home" subtitle -->
-  <text x="600" y="400" font-family="Georgia, serif" font-size="40" font-weight="400" font-style="italic" fill="#a8c4b4" text-anchor="middle" letter-spacing="2">refugee home</text>
+  <text x="600" y="400" font-family="Georgia, serif" font-size="40" font-weight="400" font-style="italic" fill="#a8c4b4" text-anchor="middle" letter-spacing="2">Refugee Home</text>
 
   <!-- Divider -->
   <line x1="460" y1="430" x2="740" y2="430" stroke="#2e7d5e" stroke-width="2"/>
